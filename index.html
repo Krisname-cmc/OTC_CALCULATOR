@@ -378,7 +378,7 @@
       box.innerHTML = rows.map(r => {
         let badgeHtml = `<span class="badge-action badge-scan">SCAN</span>`;
         let newBadge = '';
-        let metaText = `Stoch: ${r.cci ?? '—'} • RSI: ${r.rsi ?? '—'}`;
+        let metaText = `MACD: ${r.cci ?? '—'} • RSI: ${r.rsi ?? '—'}`;
 
         const ls = r.last_signal;
         if (ls && ls.direction) {
