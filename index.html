@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SUPER AI PRO — 92% Radar M1</title>
+  <title>SUPER AI PRO — Aurora Radar 92%</title>
   <style id="appStyles">
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body {
-      background: #090d16;
+      background: #060913;
       color: #f8fafc;
       display: flex;
       justify-content: center;
@@ -15,28 +15,61 @@
       min-height: 100vh;
       padding: 8px;
     }
+
+    @keyframes auroraGlow {
+      0%   { background-position: 0% 50%; box-shadow: 0 0 24px rgba(20, 184, 166, 0.35); }
+      25%  { background-position: 50% 100%; box-shadow: 0 0 26px rgba(52, 211, 153, 0.35); }
+      50%  { background-position: 100% 50%; box-shadow: 0 0 26px rgba(56, 189, 248, 0.38); }
+      75%  { background-position: 50% 0%; box-shadow: 0 0 26px rgba(168, 85, 247, 0.38); }
+      100% { background-position: 0% 50%; box-shadow: 0 0 24px rgba(20, 184, 166, 0.35); }
+    }
+
+    /* Зовнішня неонова рамка-перелив: бірюза -> м'ята -> зелений -> блакитний -> фіолетовий */
+    .aurora-shell {
+      width: 100%;
+      max-width: 380px;
+      padding: 2px;
+      border-radius: 18px;
+      background: linear-gradient(125deg, #06b6d4, #6ee7b7, #10b981, #38bdf8, #a855f7, #14b8a6);
+      background-size: 350% 350%;
+      animation: auroraGlow 9s ease infinite;
+    }
+
     .widget {
       width: 100%;
-      max-width: 365px;
-      background: #111827;
-      border: 1px solid #1f2937;
+      background: linear-gradient(160deg, rgba(13, 22, 38, 0.96), rgba(17, 24, 39, 0.98));
       border-radius: 16px;
       padding: 12px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.65);
+      position: relative;
+      overflow: hidden;
     }
+
+    /* Легкий внутрішній перелив поверхні */
+    .widget::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(6,182,212,0.09), rgba(110,231,183,0.08), rgba(16,185,129,0.08), rgba(56,189,248,0.09), rgba(168,85,247,0.11));
+      background-size: 300% 300%;
+      animation: auroraGlow 11s ease infinite;
+      pointer-events: none;
+    }
+
     .header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
+      position: relative;
+      z-index: 1;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       font-weight: 800;
       font-size: 13px;
-      color: #e2e8f0;
+      color: #f1f5f9;
     }
     .status-dot {
       width: 9px;
@@ -47,74 +80,139 @@
       transition: 0.3s;
     }
     .status-dot.online {
-      background: #10b981;
-      box-shadow: 0 0 10px #10b981;
+      background: #34d399;
+      box-shadow: 0 0 10px #34d399;
     }
+    .top-tf-badge {
+      background: linear-gradient(90deg, #06b6d4, #a855f7);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 6px;
+      letter-spacing: 0.4px;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+    }
+
     .top-actions { display: flex; gap: 5px; }
     .icon-btn {
-      background: #1e293b;
-      border: 1px solid #334155;
-      color: #cbd5e1;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(94, 234, 212, 0.3);
+      color: #e2e8f0;
       border-radius: 8px;
       padding: 4px 8px;
       font-size: 11px;
       cursor: pointer;
     }
-    .icon-btn:hover { background: #334155; }
+    .icon-btn:hover { background: rgba(51, 65, 85, 0.95); }
+
+    .controls-panel {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 10px;
+      padding: 7px 9px;
+      margin-bottom: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+      z-index: 1;
+    }
+    .control-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .control-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-transform: uppercase;
+      min-width: 76px;
+    }
+    .pill-group {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .pill-btn {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #94a3b8;
+      border-radius: 6px;
+      padding: 3px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .pill-btn.active {
+      background: linear-gradient(90deg, #14b8a6, #38bdf8, #a855f7);
+      border-color: #6ee7b7;
+      color: #ffffff;
+      font-weight: 900;
+      box-shadow: 0 0 8px rgba(45, 212, 191, 0.45);
+    }
+
     .radar-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-size: 10px;
-      color: #94a3b8;
+      color: #a5f3fc;
       text-transform: uppercase;
       letter-spacing: 0.5px;
       margin-bottom: 6px;
       padding: 0 2px;
+      position: relative;
+      z-index: 1;
     }
     .rows-container {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      max-height: 325px;
+      max-height: 295px;
       overflow-y: auto;
       margin-bottom: 10px;
       padding-right: 2px;
+      position: relative;
+      z-index: 1;
     }
     .rows-container::-webkit-scrollbar { width: 4px; }
-    .rows-container::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    .rows-container::-webkit-scrollbar-thumb { background: #38bdf8; border-radius: 4px; }
 
     .pair-row {
-      background: #0f172a;
-      border: 1px solid #1e293b;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(94, 234, 212, 0.18);
       border-radius: 10px;
-      padding: 8px 10px;
+      padding: 7px 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      transition: 0.25s;
     }
     .pair-left { display: flex; flex-direction: column; gap: 3px; }
     .pair-name { font-size: 13px; font-weight: 800; color: #f8fafc; display: flex; align-items: center; gap: 5px; }
     .payout-tag {
-      background: rgba(245, 158, 11, 0.18);
-      color: #fbbf24;
+      background: rgba(110, 231, 183, 0.16);
+      color: #6ee7b7;
       font-size: 10px;
       font-weight: 800;
       padding: 1px 5px;
       border-radius: 5px;
     }
     .new-tag {
-      background: #38bdf8;
-      color: #082f49;
+      background: linear-gradient(90deg, #06b6d4, #a855f7);
+      color: #ffffff;
       font-size: 9px;
       font-weight: 900;
-      padding: 1px 4px;
+      padding: 1px 5px;
       border-radius: 4px;
     }
     .pair-meta { font-size: 10px; color: #94a3b8; }
 
-    .pair-right { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+    .pair-right { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
     .badge-action {
       display: inline-block;
       padding: 4px 9px;
@@ -123,16 +221,18 @@
       font-weight: 900;
       letter-spacing: 0.3px;
     }
-    .badge-buy { background: #10b981; color: #042f1e; }
-    .badge-sell { background: #ef4444; color: #ffffff; }
+    .badge-buy { background: #10b981; color: #042f1e; box-shadow: 0 0 8px rgba(16,185,129,0.5); }
+    .badge-sell { background: #ef4444; color: #ffffff; box-shadow: 0 0 8px rgba(239,68,68,0.5); }
     .badge-scan { background: #1e293b; color: #94a3b8; font-weight: 700; font-size: 11px; }
-    .badge-warm { background: #1e293b; color: #60a5fa; font-weight: 700; font-size: 11px; }
+    .badge-warm { background: #1e293b; color: #38bdf8; font-weight: 700; font-size: 11px; }
 
     .stats-box {
-      background: #0f172a;
-      border: 1px solid #1e293b;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(168, 85, 247, 0.25);
       border-radius: 12px;
       padding: 9px 10px;
+      position: relative;
+      z-index: 1;
     }
     .stats-top {
       display: flex;
@@ -140,7 +240,13 @@
       align-items: center;
       margin-bottom: 7px;
     }
-    .winrate { font-size: 18px; font-weight: 900; color: #38bdf8; }
+    .winrate {
+      font-size: 18px;
+      font-weight: 900;
+      background: linear-gradient(90deg, #2dd4bf, #38bdf8, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
     .counts { font-size: 11px; color: #94a3b8; display: flex; gap: 8px; }
     .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 6px; }
     .btn-win {
@@ -166,7 +272,7 @@
     .sub-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
     .sub-btn {
       background: #1e293b;
-      color: #94a3b8;
+      color: #cbd5e1;
       border: none;
       border-radius: 6px;
       padding: 5px;
@@ -176,28 +282,51 @@
   </style>
 </head>
 <body>
+<div class="aurora-shell" id="appShell">
 <div class="widget" id="appWidget">
   <div class="header">
     <div class="brand">
       <span class="status-dot" id="connDot"></span>
-      <span>RADAR 92% • M1</span>
+      <span>RADAR 92%</span>
+      <span class="top-tf-badge" id="topTfBadge">TF: 15s</span>
     </div>
     <div class="top-actions">
-      <button class="icon-btn" id="btnPip">📌 Поверх вікон</button>
+      <button class="icon-btn" id="btnPip">📌 Поверх</button>
       <button class="icon-btn" id="btnSound">🔊</button>
     </div>
   </div>
 
+  <div class="controls-panel">
+    <div class="control-row">
+      <span class="control-label">Таймфрейм:</span>
+      <div class="pill-group" id="tfGroup">
+        <button class="pill-btn active" data-tf="15s">15s</button>
+        <button class="pill-btn" data-tf="1m">1m</button>
+        <button class="pill-btn" data-tf="5m">5m</button>
+      </div>
+    </div>
+    <div class="control-row">
+      <span class="control-label">Експірація:</span>
+      <div class="pill-group" id="expGroup">
+        <button class="pill-btn active" data-exp="3s">3s</button>
+        <button class="pill-btn" data-exp="15s">15s</button>
+        <button class="pill-btn" data-exp="30s">30s</button>
+        <button class="pill-btn" data-exp="1m">1m</button>
+        <button class="pill-btn" data-exp="5m">5m</button>
+      </div>
+    </div>
+  </div>
+
   <div class="radar-head">
-    <span>Пари 92% • Таймфрейм M1</span>
-    <span id="pairCount">0 пар</span>
+    <span id="modeLabel">TF 15s • EXP 3s</span>
+    <span id="pairCount">0 пар (92%)</span>
   </div>
 
   <div class="rows-container" id="rowsContainer">
     <div class="pair-row">
       <div class="pair-left">
         <div class="pair-name">Підключення до ринку...</div>
-        <div class="pair-meta">Завантаження котирувань M1</div>
+        <div class="pair-meta">Завантаження свічок</div>
       </div>
       <div class="pair-right"><span class="badge-action badge-scan">WAIT</span></div>
     </div>
@@ -206,7 +335,7 @@
   <div class="stats-box">
     <div class="stats-top">
       <div>
-        <div style="font-size:10px;color:#64748b;">Winrate (M1)</div>
+        <div style="font-size:10px;color:#94a3b8;">Winrate</div>
         <div class="winrate" id="winRateVal">0.0%</div>
       </div>
       <div class="counts">
@@ -225,14 +354,18 @@
     </div>
   </div>
 </div>
+</div>
+
 <script>
-  const DEFAULT_API = 'https://super-ai-trader-pro-production.up.railway.app';
-  const STORAGE_KEY = 'super_ai_radar_92_m1';
+  const DEFAULT_API = 'https://railway.app';
+  const STORAGE_KEY = 'super_ai_aurora_radar_92';
   let activeDoc = document;
   let alertedSignals = new Set();
 
   let state = {
     apiUrl: DEFAULT_API,
+    tf: '15s',
+    exp: '3s',
     sound: true,
     wins: 0,
     losses: 0,
@@ -252,6 +385,21 @@
 
   function getEl(id) {
     return activeDoc.getElementById(id) || document.getElementById(id);
+  }
+
+  function updateControlsUI(doc) {
+    const topBadge = doc.getElementById('topTfBadge');
+    if (topBadge) topBadge.textContent = `TF: ${state.tf}`;
+
+    const modeLbl = doc.getElementById('modeLabel');
+    if (modeLbl) modeLbl.textContent = `TF ${state.tf} • EXP ${state.exp}`;
+
+    doc.querySelectorAll('#tfGroup .pill-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tf === state.tf);
+    });
+    doc.querySelectorAll('#expGroup .pill-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.exp === state.exp);
+    });
   }
 
   function playBeep(type) {
@@ -294,6 +442,24 @@
   }
 
   function bindEvents(doc) {
+    doc.querySelectorAll('#tfGroup .pill-btn').forEach(btn => {
+      btn.onclick = () => {
+        state.tf = btn.dataset.tf;
+        saveState();
+        updateControlsUI(doc);
+        pollServer();
+      };
+    });
+
+    doc.querySelectorAll('#expGroup .pill-btn').forEach(btn => {
+      btn.onclick = () => {
+        state.exp = btn.dataset.exp;
+        saveState();
+        updateControlsUI(doc);
+        pollServer();
+      };
+    });
+
     const btnWin = doc.getElementById('btnWin');
     if (btnWin) btnWin.onclick = () => { state.wins++; state.history.push('W'); saveState(); renderStats(); };
 
@@ -331,26 +497,31 @@
     if (btnPip && 'documentPictureInPicture' in window) {
       btnPip.onclick = async () => {
         try {
-          const pipWin = await window.documentPictureInPicture.requestWindow({ width: 365, height: 550 });
+          const pipWin = await window.documentPictureInPicture.requestWindow({ width: 385, height: 590 });
           const style = document.getElementById('appStyles');
           if (style) pipWin.document.head.appendChild(style.cloneNode(true));
-          const widget = document.getElementById('appWidget');
-          if (widget) pipWin.document.body.appendChild(widget);
+          const shell = document.getElementById('appShell');
+          if (shell) pipWin.document.body.appendChild(shell);
           activeDoc = pipWin.document;
           bindEvents(activeDoc);
+          updateControlsUI(activeDoc);
           pipWin.addEventListener('pagehide', () => {
-            document.body.appendChild(widget);
+            document.body.appendChild(shell);
             activeDoc = document;
             bindEvents(activeDoc);
+            updateControlsUI(activeDoc);
           });
         } catch (e) {}
       };
     }
+
+    updateControlsUI(doc);
   }
 
   async function pollServer() {
     try {
-      const res = await fetch(`${state.apiUrl}/api/status`);
+      const url = `${state.apiUrl}/api/status?tf=${encodeURIComponent(state.tf)}&exp=${encodeURIComponent(state.exp)}`;
+      const res = await fetch(url);
       const data = await res.json();
 
       const dot = getEl('connDot');
@@ -364,7 +535,7 @@
       if (!box) return;
 
       if (!data.connected) {
-        box.innerHTML = `<div class="pair-row"><div class="pair-left"><div class="pair-name">З’єднання з сервером...</div><div class="pair-meta">Очікування підключення M1</div></div><div class="pair-right"><span class="badge-action badge-scan">OFFLINE</span></div></div>`;
+        box.innerHTML = `<div class="pair-row"><div class="pair-left"><div class="pair-name">З’єднання з сервером...</div><div class="pair-meta">Очікування підключення</div></div><div class="pair-right"><span class="badge-action badge-scan">OFFLINE</span></div></div>`;
         return;
       }
 
@@ -378,7 +549,7 @@
       box.innerHTML = rows.map(r => {
         let badgeHtml = `<span class="badge-action badge-scan">SCAN</span>`;
         let newBadge = '';
-        let metaText = `MACD: ${r.cci ?? '—'} • RSI: ${r.rsi ?? '—'}`;
+        let metaText = `DeM(5): ${r.dem5 ?? '—'} • DeM(3): ${r.dem3 ?? '—'}`;
 
         const ls = r.last_signal;
         if (ls && ls.direction) {
@@ -387,18 +558,18 @@
             newBadge = `<span class="new-tag">NEW</span>`;
           }
           badgeHtml = `
-            <span class="badge-action ${isBuy ? 'badge-buy' : 'badge-sell'}">${ls.rec_exp}</span>
+            <span class="badge-action ${isBuy ? 'badge-buy' : 'badge-sell'}">${state.exp}</span>
             <span style="font-size:10px;color:#cbd5e1;font-weight:700;">🕒 ${ls.time}</span>
           `;
 
-          const key = `${r.symbol}_${ls.direction}_${ls.bucket}`;
+          const key = `${state.tf}_${r.symbol}_${ls.direction}_${ls.bucket}`;
           if (r.is_fresh && !alertedSignals.has(key)) {
             alertedSignals.add(key);
             hasNewSignal = ls.direction;
           }
         } else if (r.status === 'WARMING') {
           badgeHtml = `<span class="badge-action badge-warm">⏳ ${r.collected}/${r.needed}</span>`;
-          metaText = `Збір свічок M1...`;
+          metaText = `Збір свічок ${state.tf}...`;
         }
 
         return `
