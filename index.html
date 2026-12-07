@@ -24,7 +24,6 @@
       100% { background-position: 0% 50%; box-shadow: 0 0 24px rgba(20, 184, 166, 0.35); }
     }
 
-    /* Зовнішня неонова рамка-перелив: бірюза -> м'ята -> зелений -> блакитний -> фіолетовий */
     .aurora-shell {
       width: 100%;
       max-width: 380px;
@@ -44,7 +43,6 @@
       overflow: hidden;
     }
 
-    /* Легкий внутрішній перелив поверхні */
     .widget::before {
       content: '';
       position: absolute;
@@ -288,7 +286,7 @@
     <div class="brand">
       <span class="status-dot" id="connDot"></span>
       <span>RADAR 92%</span>
-      <span class="top-tf-badge" id="topTfBadge">TF: 15s</span>
+      <span class="top-tf-badge" id="topTfBadge">TF: 1m</span>
     </div>
     <div class="top-actions">
       <button class="icon-btn" id="btnPip">📌 Поверх</button>
@@ -300,25 +298,26 @@
     <div class="control-row">
       <span class="control-label">Таймфрейм:</span>
       <div class="pill-group" id="tfGroup">
-        <button class="pill-btn active" data-tf="15s">15s</button>
-        <button class="pill-btn" data-tf="1m">1m</button>
+        <button class="pill-btn active" data-tf="1m">1m</button>
         <button class="pill-btn" data-tf="5m">5m</button>
+        <button class="pill-btn" data-tf="10m">10m</button>
+        <button class="pill-btn" data-tf="15m">15m</button>
       </div>
     </div>
     <div class="control-row">
       <span class="control-label">Експірація:</span>
       <div class="pill-group" id="expGroup">
-        <button class="pill-btn active" data-exp="3s">3s</button>
         <button class="pill-btn" data-exp="15s">15s</button>
         <button class="pill-btn" data-exp="30s">30s</button>
-        <button class="pill-btn" data-exp="1m">1m</button>
+        <button class="pill-btn active" data-exp="1m">1m</button>
         <button class="pill-btn" data-exp="5m">5m</button>
+        <button class="pill-btn" data-exp="10m">10m</button>
       </div>
     </div>
   </div>
 
   <div class="radar-head">
-    <span id="modeLabel">TF 15s • EXP 3s</span>
+    <span id="modeLabel">TF 1m • EXP 1m</span>
     <span id="pairCount">0 пар (92%)</span>
   </div>
 
@@ -358,14 +357,14 @@
 
 <script>
   const DEFAULT_API = 'https://super-ai-trader-pro-production.up.railway.app';
-  const STORAGE_KEY = 'super_ai_aurora_radar_92';
+  const STORAGE_KEY = 'super_ai_aurora_tf1_15_exp15s_10m';
   let activeDoc = document;
   let alertedSignals = new Set();
 
   let state = {
     apiUrl: DEFAULT_API,
-    tf: '15s',
-    exp: '3s',
+    tf: '1m',
+    exp: '1m',
     sound: true,
     wins: 0,
     losses: 0,
@@ -549,16 +548,17 @@
       box.innerHTML = rows.map(r => {
         let badgeHtml = `<span class="badge-action badge-scan">SCAN</span>`;
         let newBadge = '';
-        let metaText = `DeM(5): ${r.dem5 ?? '—'} • DeM(3): ${r.dem3 ?? '—'}`;
+        let metaText = `ADX(10): ${r.adx ?? '—'} • DI: ${r.di_diff ?? '—'}`;
 
         const ls = r.last_signal;
         if (ls && ls.direction) {
           const isBuy = ls.direction === 'BUY';
+          const kindLabel = ls.kind ? `${ls.kind} • ` : '';
           if (r.is_fresh) {
             newBadge = `<span class="new-tag">NEW</span>`;
           }
           badgeHtml = `
-            <span class="badge-action ${isBuy ? 'badge-buy' : 'badge-sell'}">${state.exp}</span>
+            <span class="badge-action ${isBuy ? 'badge-buy' : 'badge-sell'}">${kindLabel}${state.exp}</span>
             <span style="font-size:10px;color:#cbd5e1;font-weight:700;">🕒 ${ls.time}</span>
           `;
 
