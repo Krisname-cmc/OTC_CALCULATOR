@@ -298,20 +298,17 @@
     <div class="control-row">
       <span class="control-label">Таймфрейм:</span>
       <div class="pill-group" id="tfGroup">
-        <button class="pill-btn active" data-tf="1m">1m</button>
-        <button class="pill-btn" data-tf="5m">5m</button>
-        <button class="pill-btn" data-tf="10m">10m</button>
-        <button class="pill-btn" data-tf="15m">15m</button>
+        <button class="pill-btn active" data-tf="15s">15s</button>
+        <button class="pill-btn" data-tf="1m">1m</button>
       </div>
     </div>
     <div class="control-row">
       <span class="control-label">Експірація:</span>
       <div class="pill-group" id="expGroup">
+        <button class="pill-btn active" data-exp="AUTO">AUTO</button>
         <button class="pill-btn" data-exp="15s">15s</button>
         <button class="pill-btn" data-exp="30s">30s</button>
-        <button class="pill-btn active" data-exp="1m">1m</button>
-        <button class="pill-btn" data-exp="5m">5m</button>
-        <button class="pill-btn" data-exp="10m">10m</button>
+        <button class="pill-btn" data-exp="1m">1m</button>
       </div>
     </div>
   </div>
@@ -363,12 +360,11 @@
 
   let state = {
     apiUrl: DEFAULT_API,
-    tf: '1m',
-    exp: '1m',
+    tf: '15s',
+    exp: 'AUTO',
     sound: true,
     wins: 0,
-    losses: 0,
-    history: []
+    losses: 0
   };
 
   try {
@@ -548,17 +544,17 @@
       box.innerHTML = rows.map(r => {
         let badgeHtml = `<span class="badge-action badge-scan">SCAN</span>`;
         let newBadge = '';
-        let metaText = `ADX(10): ${r.adx ?? '—'} • DI: ${r.di_diff ?? '—'}`;
-
+        let metaText = `DeM(5): ${r.dem5 ?? '—'} • DeM(3): ${r.dem3 ?? '—'}`;
         const ls = r.last_signal;
         if (ls && ls.direction) {
           const isBuy = ls.direction === 'BUY';
           const kindLabel = ls.kind ? `${ls.kind} • ` : '';
+          const expText = ls.rec_exp || state.exp;
           if (r.is_fresh) {
             newBadge = `<span class="new-tag">NEW</span>`;
           }
           badgeHtml = `
-            <span class="badge-action ${isBuy ? 'badge-buy' : 'badge-sell'}">${kindLabel}${state.exp}</span>
+            <span class="badge-action ${isBuy ? 'badge-buy' : 'badge-sell'}">${kindLabel}${expText}</span>
             <span style="font-size:10px;color:#cbd5e1;font-weight:700;">🕒 ${ls.time}</span>
           `;
 
