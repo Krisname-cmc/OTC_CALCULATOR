@@ -3,30 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SUPER AI PRO — Aurora Radar 92%</title>
+  <title>SUPER AI PRO — Cyber Aurora Radar</title>
   <style id="appStyles">
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body {
-      background: #060913;
+      background: #050811;
       color: #f8fafc;
       display: flex;
       justify-content: center;
       align-items: flex-start;
       min-height: 100vh;
-      padding: 8px;
+      padding: 6px;
     }
 
     @keyframes auroraGlow {
-      0%   { background-position: 0% 50%; box-shadow: 0 0 24px rgba(20, 184, 166, 0.35); }
-      25%  { background-position: 50% 100%; box-shadow: 0 0 26px rgba(52, 211, 153, 0.35); }
-      50%  { background-position: 100% 50%; box-shadow: 0 0 26px rgba(56, 189, 248, 0.38); }
-      75%  { background-position: 50% 0%; box-shadow: 0 0 26px rgba(168, 85, 247, 0.38); }
-      100% { background-position: 0% 50%; box-shadow: 0 0 24px rgba(20, 184, 166, 0.35); }
+      0%   { background-position: 0% 50%; box-shadow: 0 0 24px rgba(20, 184, 166, 0.38); }
+      25%  { background-position: 50% 100%; box-shadow: 0 0 26px rgba(52, 211, 153, 0.38); }
+      50%  { background-position: 100% 50%; box-shadow: 0 0 26px rgba(56, 189, 248, 0.42); }
+      75%  { background-position: 50% 0%; box-shadow: 0 0 26px rgba(168, 85, 247, 0.42); }
+      100% { background-position: 0% 50%; box-shadow: 0 0 24px rgba(20, 184, 166, 0.38); }
+    }
+
+    @keyframes radarSweep {
+      0%   { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
     }
 
     .aurora-shell {
       width: 100%;
-      max-width: 380px;
+      max-width: 390px;
       padding: 2px;
       border-radius: 18px;
       background: linear-gradient(125deg, #06b6d4, #6ee7b7, #10b981, #38bdf8, #a855f7, #14b8a6);
@@ -36,9 +41,9 @@
 
     .widget {
       width: 100%;
-      background: linear-gradient(160deg, rgba(13, 22, 38, 0.96), rgba(17, 24, 39, 0.98));
+      background: radial-gradient(circle at 50% 32%, rgba(16, 36, 56, 0.96), rgba(9, 14, 26, 0.99));
       border-radius: 16px;
-      padding: 12px;
+      padding: 10px 11px;
       position: relative;
       overflow: hidden;
     }
@@ -47,7 +52,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(125deg, rgba(6,182,212,0.09), rgba(110,231,183,0.08), rgba(16,185,129,0.08), rgba(56,189,248,0.09), rgba(168,85,247,0.11));
+      background: linear-gradient(125deg, rgba(6,182,212,0.08), rgba(110,231,183,0.07), rgba(16,185,129,0.07), rgba(56,189,248,0.08), rgba(168,85,247,0.10));
       background-size: 300% 300%;
       animation: auroraGlow 11s ease infinite;
       pointer-events: none;
@@ -57,17 +62,18 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 9px;
+      margin-bottom: 8px;
       position: relative;
-      z-index: 1;
+      z-index: 2;
     }
     .brand {
       display: flex;
       align-items: center;
       gap: 6px;
       font-weight: 800;
-      font-size: 13px;
+      font-size: 12px;
       color: #f1f5f9;
+      letter-spacing: 0.4px;
     }
     .status-dot {
       width: 9px;
@@ -75,7 +81,6 @@
       border-radius: 50%;
       background: #ef4444;
       box-shadow: 0 0 8px #ef4444;
-      transition: 0.3s;
     }
     .status-dot.online {
       background: #34d399;
@@ -84,99 +89,220 @@
     .top-tf-badge {
       background: linear-gradient(90deg, #06b6d4, #a855f7);
       color: #ffffff;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 900;
-      padding: 2px 7px;
-      border-radius: 6px;
-      letter-spacing: 0.4px;
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+      padding: 2px 6px;
+      border-radius: 5px;
     }
 
     .top-actions { display: flex; gap: 5px; }
     .icon-btn {
-      background: rgba(30, 41, 59, 0.85);
-      border: 1px solid rgba(94, 234, 212, 0.3);
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(94, 234, 212, 0.35);
       color: #e2e8f0;
-      border-radius: 8px;
-      padding: 4px 8px;
+      border-radius: 7px;
+      padding: 4px 7px;
       font-size: 11px;
       cursor: pointer;
     }
-    .icon-btn:hover { background: rgba(51, 65, 85, 0.95); }
+    .icon-btn:hover { background: rgba(30, 41, 59, 0.95); }
 
     .controls-panel {
-      background: rgba(15, 23, 42, 0.8);
-      border: 1px solid rgba(56, 189, 248, 0.22);
+      background: rgba(10, 18, 32, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.25);
       border-radius: 10px;
-      padding: 7px 9px;
+      padding: 6px 8px;
       margin-bottom: 8px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       position: relative;
-      z-index: 1;
+      z-index: 2;
     }
     .control-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
     .control-label {
       font-size: 10px;
       font-weight: 700;
       color: #94a3b8;
       text-transform: uppercase;
-      min-width: 76px;
     }
-    .pill-group {
-      display: flex;
-      gap: 4px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
+    .pill-group { display: flex; gap: 4px; }
     .pill-btn {
-      background: #1e293b;
-      border: 1px solid #334155;
+      background: #162033;
+      border: 1px solid #2b3a55;
       color: #94a3b8;
-      border-radius: 6px;
-      padding: 3px 7px;
+      border-radius: 5px;
+      padding: 2px 7px;
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
-      transition: 0.2s;
     }
     .pill-btn.active {
       background: linear-gradient(90deg, #14b8a6, #38bdf8, #a855f7);
       border-color: #6ee7b7;
       color: #ffffff;
       font-weight: 900;
-      box-shadow: 0 0 8px rgba(45, 212, 191, 0.45);
+    }
+    .pair-select {
+      background: #162033;
+      border: 1px solid rgba(94, 234, 212, 0.35);
+      color: #e2e8f0;
+      border-radius: 6px;
+      padding: 3px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      outline: none;
+      max-width: 175px;
+    }
+
+    .cyber-stage {
+      background: rgba(7, 13, 24, 0.92);
+      border: 1px solid rgba(45, 212, 191, 0.28);
+      border-radius: 12px;
+      padding: 8px;
+      margin-bottom: 8px;
+      display: grid;
+      grid-template-columns: 1fr 116px 1fr;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .telemetry-col {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .mini-box {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 7px;
+      padding: 5px 6px;
+    }
+    .mini-title {
+      font-size: 8px;
+      font-weight: 800;
+      color: #5eead4;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .mini-val {
+      font-size: 11px;
+      font-weight: 900;
+      color: #f8fafc;
+    }
+
+    .radar-core {
+      width: 114px;
+      height: 114px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(45, 212, 191, 0.45);
+      background:
+        radial-gradient(circle, rgba(20,184,166,0.18) 0%, rgba(168,85,247,0.08) 60%, transparent 100%),
+        repeating-radial-gradient(circle, transparent 0, transparent 17px, rgba(56,189,248,0.15) 18px);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+      box-shadow: 0 0 18px rgba(20, 184, 166, 0.25);
+      transition: 0.3s;
+    }
+    .radar-core.signal-buy {
+      border-color: #10b981;
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.75);
+      background: radial-gradient(circle, rgba(16,185,129,0.34) 0%, rgba(6,78,59,0.55) 100%);
+    }
+    .radar-core.signal-sell {
+      border-color: #ef4444;
+      box-shadow: 0 0 24px rgba(239, 68, 68, 0.75);
+      background: radial-gradient(circle, rgba(239,68,68,0.34) 0%, rgba(127,29,29,0.55) 100%);
+    }
+
+    .radar-sweep {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, rgba(45, 212, 191, 0.42), rgba(168, 85, 247, 0.12) 25%, transparent 55%);
+      animation: radarSweep 3s linear infinite;
+      pointer-events: none;
+    }
+
+    .core-pair {
+      font-size: 10px;
+      font-weight: 900;
+      color: #a5f3fc;
+      z-index: 2;
+      max-width: 96px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .core-dir {
+      font-size: 15px;
+      font-weight: 900;
+      color: #ffffff;
+      z-index: 2;
+      margin: 1px 0;
+      text-shadow: 0 0 8px rgba(0,0,0,0.8);
+    }
+    .core-exp {
+      font-size: 10px;
+      font-weight: 800;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(110, 231, 183, 0.4);
+      color: #6ee7b7;
+      padding: 1px 6px;
+      border-radius: 8px;
+      z-index: 2;
+    }
+
+    .sync-bar-bg {
+      width: 100%;
+      height: 5px;
+      background: #1e293b;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 3px;
+    }
+    .sync-bar-fill {
+      height: 100%;
+      width: 45%;
+      background: linear-gradient(90deg, #14b8a6, #38bdf8, #a855f7);
+      transition: width 0.4s ease;
     }
 
     .radar-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 10px;
+      font-size: 9px;
       color: #a5f3fc;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      margin-bottom: 6px;
-      padding: 0 2px;
+      margin-bottom: 5px;
       position: relative;
-      z-index: 1;
+      z-index: 2;
     }
     .rows-container {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      max-height: 295px;
+      gap: 5px;
+      max-height: 155px;
       overflow-y: auto;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       padding-right: 2px;
       position: relative;
-      z-index: 1;
+      z-index: 2;
     }
     .rows-container::-webkit-scrollbar { width: 4px; }
     .rows-container::-webkit-scrollbar-thumb { background: #38bdf8; border-radius: 4px; }
@@ -184,75 +310,74 @@
     .pair-row {
       background: rgba(15, 23, 42, 0.85);
       border: 1px solid rgba(94, 234, 212, 0.18);
-      border-radius: 10px;
-      padding: 7px 10px;
+      border-radius: 8px;
+      padding: 5px 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      cursor: pointer;
     }
-    .pair-left { display: flex; flex-direction: column; gap: 3px; }
-    .pair-name { font-size: 13px; font-weight: 800; color: #f8fafc; display: flex; align-items: center; gap: 5px; }
+    .pair-row:hover { border-color: #38bdf8; }
+    .pair-name { font-size: 12px; font-weight: 800; color: #f8fafc; display: flex; align-items: center; gap: 4px; }
     .payout-tag {
       background: rgba(110, 231, 183, 0.16);
       color: #6ee7b7;
-      font-size: 10px;
+      font-size: 9px;
       font-weight: 800;
-      padding: 1px 5px;
-      border-radius: 5px;
+      padding: 1px 4px;
+      border-radius: 4px;
     }
     .new-tag {
       background: linear-gradient(90deg, #06b6d4, #a855f7);
       color: #ffffff;
-      font-size: 9px;
+      font-size: 8px;
       font-weight: 900;
-      padding: 1px 5px;
+      padding: 1px 4px;
       border-radius: 4px;
     }
-    .pair-meta { font-size: 10px; color: #94a3b8; }
+    .pair-meta { font-size: 9px; color: #94a3b8; }
 
-    .pair-right { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
     .badge-action {
       display: inline-block;
-      padding: 4px 9px;
-      border-radius: 7px;
-      font-size: 12px;
+      padding: 3px 7px;
+      border-radius: 6px;
+      font-size: 11px;
       font-weight: 900;
-      letter-spacing: 0.3px;
     }
-    .badge-buy { background: #10b981; color: #042f1e; box-shadow: 0 0 8px rgba(16,185,129,0.5); }
-    .badge-sell { background: #ef4444; color: #ffffff; box-shadow: 0 0 8px rgba(239,68,68,0.5); }
-    .badge-scan { background: #1e293b; color: #94a3b8; font-weight: 700; font-size: 11px; }
-    .badge-warm { background: #1e293b; color: #38bdf8; font-weight: 700; font-size: 11px; }
+    .badge-buy { background: #10b981; color: #042f1e; }
+    .badge-sell { background: #ef4444; color: #ffffff; }
+    .badge-scan { background: #1e293b; color: #94a3b8; font-size: 10px; }
+    .badge-warm { background: #1e293b; color: #38bdf8; font-size: 10px; }
 
     .stats-box {
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(168, 85, 247, 0.25);
-      border-radius: 12px;
-      padding: 9px 10px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(168, 85, 247, 0.28);
+      border-radius: 10px;
+      padding: 7px 9px;
       position: relative;
-      z-index: 1;
+      z-index: 2;
     }
     .stats-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 7px;
+      margin-bottom: 6px;
     }
     .winrate {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 900;
       background: linear-gradient(90deg, #2dd4bf, #38bdf8, #c084fc);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
     .counts { font-size: 11px; color: #94a3b8; display: flex; gap: 8px; }
-    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 6px; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 5px; }
     .btn-win {
       background: #10b981;
       color: #052e16;
       border: none;
-      border-radius: 8px;
-      padding: 7px;
+      border-radius: 7px;
+      padding: 6px;
       font-weight: 900;
       font-size: 14px;
       cursor: pointer;
@@ -261,20 +386,20 @@
       background: #ef4444;
       color: #450a0a;
       border: none;
-      border-radius: 8px;
-      padding: 7px;
+      border-radius: 7px;
+      padding: 6px;
       font-weight: 900;
       font-size: 14px;
       cursor: pointer;
     }
-    .sub-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
     .sub-btn {
+      width: 100%;
       background: #1e293b;
       color: #cbd5e1;
       border: none;
       border-radius: 6px;
-      padding: 5px;
-      font-size: 11px;
+      padding: 4px;
+      font-size: 10px;
       cursor: pointer;
     }
   </style>
@@ -285,11 +410,11 @@
   <div class="header">
     <div class="brand">
       <span class="status-dot" id="connDot"></span>
-      <span>RADAR 92%</span>
-      <span class="top-tf-badge" id="topTfBadge">TF: 1m</span>
+      <span>CYBER RADAR 90%+</span>
+      <span class="top-tf-badge" id="topTfBadge">TF: 15s</span>
     </div>
     <div class="top-actions">
-      <button class="icon-btn" id="btnPip">📌 Поверх</button>
+      <button class="icon-btn" id="btnPip">📌 Поверх вікон</button>
       <button class="icon-btn" id="btnSound">🔊</button>
     </div>
   </div>
@@ -311,18 +436,56 @@
         <button class="pill-btn" data-exp="1m">1m</button>
       </div>
     </div>
+    <div class="control-row">
+      <span class="control-label">Фокус пари:</span>
+      <select class="pair-select" id="pairSelect">
+        <option value="ALL">🌐 Усі пари (Авто)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="cyber-stage">
+    <div class="telemetry-col">
+      <div class="mini-box">
+        <div class="mini-title">LIVE TELEMETRY</div>
+        <canvas id="waveCanvas" width="95" height="32" style="width:100%;height:32px;display:block;"></canvas>
+      </div>
+      <div class="mini-box">
+        <div class="mini-title">DeM(3) • CCI(6)</div>
+        <div class="mini-val" id="oscReadout">— • —</div>
+      </div>
+    </div>
+
+    <div class="radar-core" id="radarCore">
+      <div class="radar-sweep"></div>
+      <div class="core-pair" id="corePair">SCANNING...</div>
+      <div class="core-dir" id="coreDir">WAIT</div>
+      <div class="core-exp" id="coreExp">AUTO</div>
+    </div>
+
+    <div class="telemetry-col">
+      <div class="mini-box">
+        <div class="mini-title">SIGNAL SYNC</div>
+        <div class="mini-val" id="syncPctVal">48%</div>
+        <div class="sync-bar-bg"><div class="sync-bar-fill" id="syncBarFill"></div></div>
+      </div>
+      <div class="mini-box">
+        <div class="mini-title">ACTIVE NODES</div>
+        <div class="mini-val" id="activeNodesVal">0 пар</div>
+      </div>
+    </div>
   </div>
 
   <div class="radar-head">
-    <span id="modeLabel">TF 1m • EXP 1m</span>
-    <span id="pairCount">0 пар (92%)</span>
+    <span id="modeLabel">TF 15s • EXP AUTO</span>
+    <span>Клік по парі = фокус</span>
   </div>
 
   <div class="rows-container" id="rowsContainer">
     <div class="pair-row">
       <div class="pair-left">
-        <div class="pair-name">Підключення до ринку...</div>
-        <div class="pair-meta">Завантаження свічок</div>
+        <div class="pair-name">Підключення вузлів...</div>
+        <div class="pair-meta">Очікування котирувань</div>
       </div>
       <div class="pair-right"><span class="badge-action badge-scan">WAIT</span></div>
     </div>
@@ -344,17 +507,14 @@
       <button class="btn-win" id="btnWin">+</button>
       <button class="btn-loss" id="btnLoss">−</button>
     </div>
-    <div class="sub-btns">
-      <button class="sub-btn" id="btnUndo">↩ Назад</button>
-      <button class="sub-btn" id="btnReset">🗑 Скинути</button>
-    </div>
+    <button class="sub-btn" id="btnReset">🗑 Скинути статистику</button>
   </div>
 </div>
 </div>
 
 <script>
-  const DEFAULT_API = 'https://super-ai-trader-pro-production.up.railway.app';
-  const STORAGE_KEY = 'super_ai_aurora_tf1_15_exp15s_10m';
+  const DEFAULT_API = 'https://' + 'super-ai-trader-pro-production.up.railway.app';
+  const STORAGE_KEY = 'super_ai_cyber_aurora_cci6';
   let activeDoc = document;
   let alertedSignals = new Set();
 
@@ -362,6 +522,7 @@
     apiUrl: DEFAULT_API,
     tf: '15s',
     exp: 'AUTO',
+    focusPair: 'ALL',
     sound: true,
     wins: 0,
     losses: 0
@@ -395,6 +556,46 @@
     doc.querySelectorAll('#expGroup .pill-btn').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.exp === state.exp);
     });
+  }
+
+  function drawTelemetryWave(ticks, isSell) {
+    const canvas = getEl('waveCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const w = canvas.width;
+    const h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+
+    if (!Array.isArray(ticks) || ticks.length < 2) {
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(0, h / 2);
+      ctx.lineTo(w, h / 2);
+      ctx.stroke();
+      return;
+    }
+
+    const minV = Math.min(...ticks);
+    const maxV = Math.max(...ticks);
+    const span = Math.max(maxV - minV, 1e-8);
+
+    const grad = ctx.createLinearGradient(0, 0, w, 0);
+    grad.addColorStop(0, '#14b8a6');
+    grad.addColorStop(0.5, '#38bdf8');
+    grad.addColorStop(1, isSell ? '#f43f5e' : '#34d399');
+
+    ctx.strokeStyle = grad;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+
+    ticks.forEach((val, idx) => {
+      const x = (idx / (ticks.length - 1)) * (w - 4) + 2;
+      const y = h - 4 - ((val - minV) / span) * (h - 8);
+      if (idx === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
   }
 
   function playBeep(type) {
@@ -455,24 +656,24 @@
       };
     });
 
+    const pairSel = doc.getElementById('pairSelect');
+    if (pairSel) {
+      pairSel.onchange = () => {
+        state.focusPair = pairSel.value;
+        saveState();
+        pollServer();
+      };
+    }
+
     const btnWin = doc.getElementById('btnWin');
-    if (btnWin) btnWin.onclick = () => { state.wins++; state.history.push('W'); saveState(); renderStats(); };
+    if (btnWin) btnWin.onclick = () => { state.wins++; saveState(); renderStats(); };
 
     const btnLoss = doc.getElementById('btnLoss');
-    if (btnLoss) btnLoss.onclick = () => { state.losses++; state.history.push('L'); saveState(); renderStats(); };
-
-    const btnUndo = doc.getElementById('btnUndo');
-    if (btnUndo) btnUndo.onclick = () => {
-      const last = state.history.pop();
-      if (last === 'W' && state.wins > 0) state.wins--;
-      if (last === 'L' && state.losses > 0) state.losses--;
-      saveState();
-      renderStats();
-    };
+    if (btnLoss) btnLoss.onclick = () => { state.losses++; saveState(); renderStats(); };
 
     const btnReset = doc.getElementById('btnReset');
     if (btnReset) btnReset.onclick = () => {
-      state.wins = 0; state.losses = 0; state.history = [];
+      state.wins = 0; state.losses = 0;
       saveState();
       renderStats();
     };
@@ -492,7 +693,7 @@
     if (btnPip && 'documentPictureInPicture' in window) {
       btnPip.onclick = async () => {
         try {
-          const pipWin = await window.documentPictureInPicture.requestWindow({ width: 385, height: 590 });
+          const pipWin = await window.documentPictureInPicture.requestWindow({ width: 396, height: 615 });
           const style = document.getElementById('appStyles');
           if (style) pipWin.document.head.appendChild(style.cloneNode(true));
           const shell = document.getElementById('appShell');
@@ -513,6 +714,14 @@
     updateControlsUI(doc);
   }
 
+  function selectFocusPair(sym) {
+    state.focusPair = (state.focusPair === sym) ? 'ALL' : sym;
+    saveState();
+    const sel = getEl('pairSelect');
+    if (sel) sel.value = state.focusPair;
+    pollServer();
+  }
+
   async function pollServer() {
     try {
       const url = `${state.apiUrl}/api/status?tf=${encodeURIComponent(state.tf)}&exp=${encodeURIComponent(state.exp)}`;
@@ -522,9 +731,55 @@
       const dot = getEl('connDot');
       if (dot) dot.className = data.connected ? 'status-dot online' : 'status-dot';
 
-      const rows = Array.isArray(data.rows) ? data.rows : [];
-      const countEl = getEl('pairCount');
-      if (countEl) countEl.textContent = `${rows.length} пар (90%+)`;
+      const allRows = Array.isArray(data.rows) ? data.rows : [];
+      const nodesEl = getEl('activeNodesVal');
+      if (nodesEl) nodesEl.textContent = `${allRows.length} пар`;
+
+      const sel = getEl('pairSelect');
+      if (sel) {
+        const currentOpts = Array.from(sel.options).map(o => o.value).join(',');
+        const nextOpts = ['ALL', ...allRows.map(r => r.symbol)].join(',');
+        if (currentOpts !== nextOpts) {
+          sel.innerHTML = `<option value="ALL">🌐 Усі пари (Авто)</option>` +
+            allRows.map(r => `<option value="${r.symbol}">${r.symbol} (${r.payout}%)</option>`).join('');
+          sel.value = allRows.some(r => r.symbol === state.focusPair) ? state.focusPair : 'ALL';
+        }
+      }
+
+      const visibleRows = state.focusPair === 'ALL'
+        ? allRows
+        : allRows.filter(r => r.symbol === state.focusPair);
+
+      const leadRow = visibleRows[0] || allRows[0];
+      const coreEl = getEl('radarCore');
+      const corePair = getEl('corePair');
+      const coreDir = getEl('coreDir');
+      const coreExp = getEl('coreExp');
+      const oscEl = getEl('oscReadout');
+      const syncVal = getEl('syncPctVal');
+      const syncFill = getEl('syncBarFill');
+
+      if (leadRow) {
+        drawTelemetryWave(leadRow.ticks || [], leadRow.last_signal?.direction === 'SELL');
+        if (oscEl) oscEl.textContent = `${leadRow.dem3 ?? '—'} • ${leadRow.cci ?? '—'}`;
+        const pct = leadRow.sync ?? 45;
+        if (syncVal) syncVal.textContent = `${pct}%`;
+        if (syncFill) syncFill.style.width = `${pct}%`;
+
+        const ls = leadRow.last_signal;
+        if (ls && ls.direction && leadRow.is_fresh) {
+          const isBuy = ls.direction === 'BUY';
+          if (coreEl) coreEl.className = `radar-core ${isBuy ? 'signal-buy' : 'signal-sell'}`;
+          if (corePair) corePair.textContent = leadRow.symbol;
+          if (coreDir) coreDir.textContent = isBuy ? 'BUY ▲' : 'SELL ▼';
+          if (coreExp) coreExp.textContent = `${ls.rec_exp || state.exp}`;
+        } else {
+          if (coreEl) coreEl.className = 'radar-core';
+          if (corePair) corePair.textContent = state.focusPair === 'ALL' ? 'AUTO SCAN' : leadRow.symbol;
+          if (coreDir) coreDir.textContent = leadRow.status === 'WARMING' ? `${leadRow.collected}/${leadRow.needed}` : 'SCAN';
+          if (coreExp) coreExp.textContent = state.exp;
+        }
+      }
 
       const box = getEl('rowsContainer');
       if (!box) return;
@@ -534,17 +789,18 @@
         return;
       }
 
-      if (rows.length === 0) {
-        box.innerHTML = `<div class="pair-row"><div class="pair-left"><div class="pair-name">Немає пар із 92%</div><div class="pair-meta">Чекаємо підвищення відсотка</div></div><div class="pair-right"><span class="badge-action badge-scan">0 ПАР</span></div></div>`;
+      if (visibleRows.length === 0) {
+        box.innerHTML = `<div class="pair-row"><div class="pair-left"><div class="pair-name">Немає пар із 90%+</div><div class="pair-meta">Чекаємо підвищення відсотка</div></div><div class="pair-right"><span class="badge-action badge-scan">0 ПАР</span></div></div>`;
         return;
       }
 
       let hasNewSignal = null;
 
-      box.innerHTML = rows.map(r => {
+      box.innerHTML = visibleRows.map(r => {
         let badgeHtml = `<span class="badge-action badge-scan">SCAN</span>`;
         let newBadge = '';
-        let metaText = `DeM(5): ${r.dem5 ?? '—'} • DeM(3): ${r.dem3 ?? '—'}`;
+        let metaText = `DeM(3): ${r.dem3 ?? '—'} • CCI(6): ${r.cci ?? '—'} • ${r.sync ?? 45}%`;
+
         const ls = r.last_signal;
         if (ls && ls.direction) {
           const isBuy = ls.direction === 'BUY';
@@ -555,7 +811,7 @@
           }
           badgeHtml = `
             <span class="badge-action ${isBuy ? 'badge-buy' : 'badge-sell'}">${kindLabel}${expText}</span>
-            <span style="font-size:10px;color:#cbd5e1;font-weight:700;">🕒 ${ls.time}</span>
+            <span style="font-size:9px;color:#cbd5e1;font-weight:700;">🕒 ${ls.time}</span>
           `;
 
           const key = `${state.tf}_${r.symbol}_${ls.direction}_${ls.bucket}`;
@@ -569,7 +825,7 @@
         }
 
         return `
-          <div class="pair-row">
+          <div class="pair-row" onclick="selectFocusPair('${r.symbol}')">
             <div class="pair-left">
               <div class="pair-name">🔥 ${r.symbol} <span class="payout-tag">${r.payout}%</span> ${newBadge}</div>
               <div class="pair-meta">${metaText}</div>
