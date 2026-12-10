@@ -471,8 +471,8 @@
         <div class="sync-bar-bg"><div class="sync-bar-fill" id="syncBarFill"></div></div>
       </div>
       <div class="mini-box">
-        <div class="mini-title">ACTIVE NODES</div>
-        <div class="mini-val" id="activeNodesVal">0 пар</div>
+        <div class="mini-title">MACD (6,13,4)</div>
+        <div class="mini-val" id="macdLiveVal">0.0</div>
       </div>
     </div>
   </div>
@@ -733,8 +733,6 @@
       if (dot) dot.className = data.connected ? 'status-dot online' : 'status-dot';
 
       const allRows = Array.isArray(data.rows) ? data.rows : [];
-      const nodesEl = getEl('activeNodesVal');
-      if (nodesEl) nodesEl.textContent = `${allRows.length} пар`;
 
       const sel = getEl('pairSelect');
       if (sel) {
@@ -763,6 +761,19 @@
       if (leadRow) {
         drawTelemetryWave(leadRow.ticks || [], leadRow.last_signal?.direction === 'SELL');
         if (oscEl) oscEl.textContent = `${leadRow.dem3 ?? '—'} • ${leadRow.cci ?? '—'}`;
+        
+        const macdEl = getEl('macdLiveVal');
+        if (macdEl) {
+          const mVal = leadRow.macd;
+          if (mVal !== null && mVal !== undefined) {
+            macdEl.textContent = `${mVal > 0 ? '+' : ''}${mVal} ${mVal > 0 ? '▲' : (mVal < 0 ? '▼' : '')}`;
+            macdEl.style.color = mVal > 0 ? '#34d399' : (mVal < 0 ? '#f87171' : '#f8fafc');
+          } else {
+            macdEl.textContent = 'Збір...';
+            macdEl.style.color = '#94a3b8';
+          }
+        }
+
         const pct = leadRow.sync ?? 45;
         if (syncVal) syncVal.textContent = `${pct}%`;
         if (syncFill) syncFill.style.width = `${pct}%`;
