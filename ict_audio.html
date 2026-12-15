@@ -214,11 +214,16 @@
     const utter = new SpeechSynthesisUtterance(chunk);
     utter.lang = 'uk-UA';
     const voices = window.speechSynthesis.getVoices();
-    const ukVoice = voices.find(v => v.lang.toLowerCase().includes('uk'));
-    if (ukVoice) {
-      utter.voice = ukVoice;
+    const ukVoices = voices.filter(v => v.lang.toLowerCase().includes('uk'));
+    const maleVoice = ukVoices.find(v => /male|чолов|ostap|dmytro|mykola|taras|yuriy|google українська 2/i.test(v.name));
+    if (maleVoice) {
+      utter.voice = maleVoice;
+    } else if (ukVoices.length > 1) {
+      utter.voice = ukVoices[1];
+    } else if (ukVoices[0]) {
+      utter.voice = ukVoices[0];
     }
-    utter.pitch = 0.78;
+    utter.pitch = 1.0;
     utter.rate = parseFloat(document.getElementById('rateSel').value || '1.0');
 
     utter.onend = () => {
