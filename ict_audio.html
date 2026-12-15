@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ICT Audio Lessons — Smart Money</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body {
+      background: #050811;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      padding: 14px;
+      min-height: 100vh;
+    }
+    .shell {
+      width: 100%;
+      max-width: 420px;
+      padding: 2px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #06b6d4, #34d399, #38bdf8, #a855f7);
+      box-shadow: 0 0 25px rgba(20, 184, 166, 0.35);
+    }
+    .player {
+      background: radial-gradient(circle at 50% 20%, #112238, #080d1a 85%);
+      border-radius: 18px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    h1 {
+      font-size: 18px;
+      text-align: center;
+      background: linear-gradient(90deg, #5eead4, #38bdf8, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .lesson-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .tab-btn {
+      background: #162033;
+      border: 1px solid #2b3a55;
+      color: #cbd5e1;
+      padding: 10px 6px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: linear-gradient(90deg, #14b8a6, #38bdf8, #a855f7);
+      border-color: #6ee7b7;
+      color: #ffffff;
+    }
+    .text-box {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(94, 234, 212, 0.25);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #e2e8f0;
+      max-height: 310px;
+      overflow-y: auto;
+      white-space: pre-line;
+    }
+    .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .ctrl-btn {
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .btn-play { background: #10b981; color: #042f1e; }
+    .btn-stop { background: #ef4444; color: #ffffff; }
+    .speed-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    select {
+      background: #162033;
+      color: #f8fafc;
+      border: 1px solid #38bdf8;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <div class="player">
+    <h1>🎧 АУДІО-УРОКИ ICT 2022</h1>
+
+    <div class="lesson-tabs">
+      <button class="tab-btn active" id="tab1" onclick="selectLesson(1)">Урок 1: База та FVG</button>
+      <button class="tab-btn" id="tab2" onclick="selectLesson(2)">Урок 2: Модель 2022</button>
+    </div>
+
+    <div class="speed-row">
+      <span>Швидкість озвучки:</span>
+      <select id="rateSel">
+        <option value="0.9">0.9x (Спокійно)</option>
+        <option value="1.0" selected>1.0x (Звичайна)</option>
+        <option value="1.15">1.15x (Швидше)</option>
+      </select>
+    </div>
+
+    <div class="text-box" id="lessonText"></div>
+
+    <div class="controls">
+      <button class="ctrl-btn btn-play" onclick="speakLesson()">▶️ Слухати урок</button>
+      <button class="ctrl-btn btn-stop" onclick="stopSpeak()">⏹ Зупинити</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const LESSONS = {
+    1: `Урок перший. Курс ICT Mentorship дві тисячі двадцять два.
+Головна настанова Майкла Хаддлстона: прибери з графіка всі індикатори, тому що вони показують минуле із запізненням. Чистий графік свічок та час торгових сесій дають усю інформацію наживо.
+Не поспішай заходити на реальні гроші — пройди курс на демо-рахунку, роби скріншоти і шукай лише один зрозумілий сетап на день.
+Головна ідея першого уроку: ринок завжди рухається від ліквідності до ліквідності. Великий капітал веде ціну туди, де скупчилися стоп-лосси більшості трейдерів: за рівні максимуми та рівні мінімуми.
+Коли ціна знімає ліквідність тінню і робить різкий розворотний імпульс у протилежний бік, вона ламає локальну структуру і залишає за собою ціновий розрив, який називається Fair Value Gap, або скорочено FVG.
+Трейдер чекає повернення ціни у цей розрив FVG і входить у бік нового імпульсу зі стопом за екстремум.`,
+
+    2: `Урок другий. Модель входу дві тисячі двадцять два та три таймфрейми.
+Ніколи не торгуй, дивлячись лише на хвилинний графік. Використовуй три таймфрейми зверху вниз.
+Перший — старший таймфрейм: п'ятнадцять хвилин або одна година. Тут ми визначаємо, куди тягнеться ціна і де лежить найближчий старий максимум чи мінімум.
+Другий — проміжний таймфрейм п'ять хвилин. Тут ми бачимо сам момент зняття ліквідності.
+Третій — молодший таймфрейм одна хвилина. Тут ми чекаємо різкий злам структури, знаходимо ціновий розрив FVG і входимо в угоду з коротким стопом.
+Важливий фільтр: використовуй сітку Фібоначчі. Продавай тільки вище половини імпульсу в зоні Преміум, а купуй тільки нижче половини імпульсу в зоні Дисконт.`
+  };
+
+  let currentId = 1;
+
+  function selectLesson(id) {
+    stopSpeak();
+    currentId = id;
+    document.getElementById('tab1').classList.toggle('active', id === 1);
+    document.getElementById('tab2').classList.toggle('active', id === 2);
+    document.getElementById('lessonText').textContent = LESSONS[id];
+  }
+
+  function speakLesson() {
+    stopSpeak();
+    const utter = new SpeechSynthesisUtterance(LESSONS[currentId]);
+    utter.lang = 'uk-UA';
+    utter.rate = parseFloat(document.getElementById('rateSel').value || '1.0');
+    window.speechSynthesis.speak(utter);
+  }
+
+  function stopSpeak() {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+  }
+
+  selectLesson(1);
+</script>
+</body>
+</html>
