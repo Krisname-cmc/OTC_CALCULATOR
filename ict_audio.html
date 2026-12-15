@@ -316,15 +316,13 @@
     if (isPaused) {
       isPaused = false;
       btn.textContent = '⏸ Пауза';
-      if (window.speechSynthesis.paused) {
-        window.speechSynthesis.resume();
-      } else {
-        speakNextSentence();
-      }
+      speakNextSentence();
     } else {
       isPaused = true;
       btn.textContent = '▶️ Далі';
-      window.speechSynthesis.pause();
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
     }
   }
 
