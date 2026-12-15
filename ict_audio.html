@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ICT Audio Lessons — Smart Money</title>
+  <title>ICT Mentorship 2022 — Аудіокурс</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
     body {
@@ -16,11 +16,11 @@
     }
     .shell {
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
       padding: 2px;
       border-radius: 20px;
       background: linear-gradient(135deg, #06b6d4, #34d399, #38bdf8, #a855f7);
-      box-shadow: 0 0 25px rgba(20, 184, 166, 0.35);
+      box-shadow: 0 0 26px rgba(20, 184, 166, 0.35);
     }
     .player {
       background: radial-gradient(circle at 50% 20%, #112238, #080d1a 85%);
@@ -37,44 +37,51 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .lesson-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .tab-btn {
-      background: #162033;
-      border: 1px solid #2b3a55;
-      color: #cbd5e1;
-      padding: 10px 6px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
+    .select-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
     }
-    .tab-btn.active {
-      background: linear-gradient(90deg, #14b8a6, #38bdf8, #a855f7);
-      border-color: #6ee7b7;
-      color: #ffffff;
+    .select-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #5eead4;
+      text-transform: uppercase;
+    }
+    select {
+      width: 100%;
+      background: #162033;
+      color: #f8fafc;
+      border: 1px solid #38bdf8;
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      outline: none;
     }
     .text-box {
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(15, 23, 42, 0.88);
       border: 1px solid rgba(94, 234, 212, 0.25);
       border-radius: 12px;
-      padding: 12px;
-      font-size: 13px;
-      line-height: 1.55;
+      padding: 13px;
+      font-size: 13.5px;
+      line-height: 1.6;
       color: #e2e8f0;
-      max-height: 310px;
+      max-height: 330px;
       overflow-y: auto;
       white-space: pre-line;
     }
-    .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .controls { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
     .ctrl-btn {
-      padding: 12px;
+      padding: 12px 6px;
       border: none;
       border-radius: 12px;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 900;
       cursor: pointer;
     }
     .btn-play { background: #10b981; color: #042f1e; }
+    .btn-pause { background: #f59e0b; color: #271300; }
     .btn-stop { background: #ef4444; color: #ffffff; }
     .speed-row {
       display: flex;
@@ -83,28 +90,30 @@
       font-size: 12px;
       color: #94a3b8;
     }
-    select {
-      background: #162033;
-      color: #f8fafc;
-      border: 1px solid #38bdf8;
-      border-radius: 8px;
+    .speed-row select {
+      width: auto;
       padding: 5px 8px;
-      font-weight: 700;
+      font-size: 12px;
     }
   </style>
 </head>
 <body>
 <div class="shell">
   <div class="player">
-    <h1>🎧 АУДІО-УРОКИ ICT 2022</h1>
+    <h1>🎧 ICT MENTORSHIP 2022</h1>
 
-    <div class="lesson-tabs">
-      <button class="tab-btn active" id="tab1" onclick="selectLesson(1)">Урок 1: База та FVG</button>
-      <button class="tab-btn" id="tab2" onclick="selectLesson(2)">Урок 2: Модель 2022</button>
+    <div class="select-group">
+      <span class="select-label">Оберіть епізод курсу:</span>
+      <select id="lessonSelect" onchange="changeLesson()">
+        <option value="1">Урок 1: Вступ, ліквідність та база FVG</option>
+        <option value="2">Урок 2: Модель 2022, 3 таймфрейми, Преміум/Дисконт</option>
+        <option value="3">Урок 3: Внутрішня та зовнішня ліквідність (Range)</option>
+        <option value="4">Урок 4: Фільтрація FVG та захист від пасток</option>
+      </select>
     </div>
 
     <div class="speed-row">
-      <span>Швидкість озвучки:</span>
+      <span>Швидкість голосу:</span>
       <select id="rateSel">
         <option value="0.9">0.9x (Спокійно)</option>
         <option value="1.0" selected>1.0x (Звичайна)</option>
@@ -115,54 +124,101 @@
     <div class="text-box" id="lessonText"></div>
 
     <div class="controls">
-      <button class="ctrl-btn btn-play" onclick="speakLesson()">▶️ Слухати урок</button>
-      <button class="ctrl-btn btn-stop" onclick="stopSpeak()">⏹ Зупинити</button>
+      <button class="ctrl-btn btn-play" onclick="speakLesson()">▶️ Старт</button>
+      <button class="ctrl-btn btn-pause" id="btnPause" onclick="togglePause()">⏸ Пауза</button>
+      <button class="ctrl-btn btn-stop" onclick="stopSpeak()">⏹ Стоп</button>
     </div>
   </div>
 </div>
 
 <script>
   const LESSONS = {
-    1: `Урок перший. Курс ICT Mentorship дві тисячі двадцять два.
-Головна настанова Майкла Хаддлстона: прибери з графіка всі індикатори, тому що вони показують минуле із запізненням. Чистий графік свічок та час торгових сесій дають усю інформацію наживо.
-Не поспішай заходити на реальні гроші — пройди курс на демо-рахунку, роби скріншоти і шукай лише один зрозумілий сетап на день.
-Головна ідея першого уроку: ринок завжди рухається від ліквідності до ліквідності. Великий капітал веде ціну туди, де скупчилися стоп-лосси більшості трейдерів: за рівні максимуми та рівні мінімуми.
-Коли ціна знімає ліквідність тінню і робить різкий розворотний імпульс у протилежний бік, вона ламає локальну структуру і залишає за собою ціновий розрив, який називається Fair Value Gap, або скорочено FVG.
-Трейдер чекає повернення ціни у цей розрив FVG і входить у бік нового імпульсу зі стопом за екстремум.`,
+    1: `Урок перший. Курс Ай Сі Ті Менторшип дві тисячі двадцять два.
+Головна настанова Майкла Хаддлстона на старті курсу: приберіть із графіка абсолютно всі технічні індикатори. Індикатори лише перемальовують минулу ціну із запізненням, заважаючи бачити справжню механіку ринку.
+Єдині два чинники, які мають значення — це ціна та час. Навчіться спостерігати за свічками у конкретні торгові години.
+Не поспішайте торгувати на реальні гроші. Пройдіть увесь курс на навчальному рахунку, ведіть щоденник угод зі скріншотами та шукайте лише один зрозумілий сценарій входу на день.
+Головне правило першого уроку: ринок завжди рухається від ліквідності до ліквідності. Алгоритм ціноутворення веде ціну туди, де скупчилися стоп-лосси роздрібних трейдерів: вище старих максимумів та нижче старих мінімумів.
+Коли ціна знімає ліквідність різким проколом і робить сильний розворотний імпульс у протилежний бік, вона ламає локальну структуру і залишає за собою ціновий розрив — Fair Value Gap, або скорочено Еф Ві Джі.
+Трейдер чекає, поки ціна повернеться у цей розрив Еф Ві Джі, і входить у бік нового імпульсу зі стопом за максимум чи мінімум розвороту.`,
 
-    2: `Урок другий. Модель входу дві тисячі двадцять два та три таймфрейми.
-Ніколи не торгуй, дивлячись лише на хвилинний графік. Використовуй три таймфрейми зверху вниз.
-Перший — старший таймфрейм: п'ятнадцять хвилин або одна година. Тут ми визначаємо, куди тягнеться ціна і де лежить найближчий старий максимум чи мінімум.
-Другий — проміжний таймфрейм п'ять хвилин. Тут ми бачимо сам момент зняття ліквідності.
-Третій — молодший таймфрейм одна хвилина. Тут ми чекаємо різкий злам структури, знаходимо ціновий розрив FVG і входимо в угоду з коротким стопом.
-Важливий фільтр: використовуй сітку Фібоначчі. Продавай тільки вище половини імпульсу в зоні Преміум, а купуй тільки нижче половини імпульсу в зоні Дисконт.`
+    2: `Урок другий. Модель входу дві тисячі двадцять два та зв'язка трьох таймфреймів.
+Ніколи не відкривайте угоди, дивлячись лише на однохвилинний графік. Ви повинні бачити загальну картину зверху вниз.
+Перший крок — старший таймфрейм п'ятнадцять хвилин або одна година. Тут ми визначаємо напрямок дня і знаходимо найближчий пул ліквідності, куди прагне дійти ціна.
+Другий крок — проміжний таймфрейм п'ять хвилин. Тут ми відстежуємо сам момент зняття стопів за старим максимумом або мінімумом.
+Третій крок — молодший таймфрейм одна хвилина. Одразу після зняття ліквідності ми чекаємо різкий злам структури, знаходимо імбаланс Еф Ві Джі на цьому імпульсі і виставляємо вхід на поверненні ціни.
+Обов'язковий фільтр другого уроку — сітка Фібоначчі від початку до кінця імпульсу. Продавати дозволено лише у верхній половині діапазону, у зоні Преміум. Купувати дозволено лише у нижній половині діапазону, у зоні Дисконт.`,
+
+    3: `Урок третій. Внутрішня та зовнішня ліквідність ринкового діапазону.
+У третьому епізоді Майкл пояснює, як зрозуміти, куди піде ціна далі, коли вона вже зробила сильний рух.
+Будь-який торговий діапазон, або рендж, має два типи ліквідності: зовнішню та внутрішню.
+Зовнішня ліквідність — це стоп-лосси, що лежать за межами поточного діапазону: вище найвищої точки та нижче найнижчої точки.
+Внутрішня ліквідність — це цінові розриви Еф Ві Джі та локальні максимуми або мінімуми всередині цього діапазону.
+Головний закон ринку звучить так: ціна завжди рухається від зовнішньої ліквідності до внутрішньої, і навпаки — від внутрішньої до зовнішньої.
+Тобто, якщо ціна щойно зняла зовнішній максимум, її наступна природна ціль — повернутися всередину діапазону, щоб заповнити внутрішній розрив Еф Ві Джі. А після заповнення розриву ціна знову прямує до протилежної зовнішньої межі.`,
+
+    4: `Урок четвертий. Як відрізнити справжній сетап Еф Ві Джі від пастки.
+Не кожен ціновий розрив Еф Ві Джі можна торгувати. У четвертому уроці розбираються головні правила фільтрації.
+Перше правило — швидкість та сила злому структури. Коли ціна зняла ліквідність, розворотний рух має бути енергійним, із великими тілами свічок. Якщо ринок розвертається мляво і повільно — великого гравця там немає, такий сигнал пропускаємо.
+Друге правило — наявність незаповненої мети попереду. Перед тим як увійти в угоду, подивіться, чи є попереду чіткий старий максимум або мінімум, до якого ціна має дійти. Якщо найближча ліквідність уже знята, потенціал руху вичерпано.
+Третє правило — фокус на одному активі. Майкл радить обрати одну або дві улюблені пари чи індекси і вивчати їхній характер руху в робочі години Лондона та Нью-Йорка, замість того щоб стрибати по десятках графіків одночасно.`
   };
 
   let currentId = 1;
+  let isPaused = false;
 
-  function selectLesson(id) {
+  function changeLesson() {
     stopSpeak();
-    currentId = id;
-    document.getElementById('tab1').classList.toggle('active', id === 1);
-    document.getElementById('tab2').classList.toggle('active', id === 2);
-    document.getElementById('lessonText').textContent = LESSONS[id];
+    currentId = parseInt(document.getElementById('lessonSelect').value, 10);
+    document.getElementById('lessonText').textContent = LESSONS[currentId];
   }
 
   function speakLesson() {
+    if (isPaused && window.speechSynthesis.paused) {
+      window.speechSynthesis.resume();
+      isPaused = false;
+      document.getElementById('btnPause').textContent = '⏸ Пауза';
+      return;
+    }
     stopSpeak();
     const utter = new SpeechSynthesisUtterance(LESSONS[currentId]);
     utter.lang = 'uk-UA';
+    const voices = window.speechSynthesis.getVoices();
+    const ukVoice = voices.find(v => v.lang.toLowerCase().includes('uk'));
+    if (ukVoice) {
+      utter.voice = ukVoice;
+    }
     utter.rate = parseFloat(document.getElementById('rateSel').value || '1.0');
+    utter.onend = () => {
+      isPaused = false;
+      document.getElementById('btnPause').textContent = '⏸ Пауза';
+    };
     window.speechSynthesis.speak(utter);
+  }
+
+  function togglePause() {
+    if (!window.speechSynthesis.speaking) return;
+    const btn = document.getElementById('btnPause');
+    if (window.speechSynthesis.paused) {
+      window.speechSynthesis.resume();
+      isPaused = false;
+      btn.textContent = '⏸ Пауза';
+    } else {
+      window.speechSynthesis.pause();
+      isPaused = true;
+      btn.textContent = '▶️ Далі';
+    }
   }
 
   function stopSpeak() {
     if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
     }
+    isPaused = false;
+    const btn = document.getElementById('btnPause');
+    if (btn) btn.textContent = '⏸ Пауза';
   }
 
-  selectLesson(1);
+  changeLesson();
 </script>
 </body>
 </html>
