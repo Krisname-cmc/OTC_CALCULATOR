@@ -218,6 +218,7 @@
     if (ukVoice) {
       utter.voice = ukVoice;
     }
+    utter.pitch = 0.78;
     utter.rate = parseFloat(document.getElementById('rateSel').value || '1.0');
 
     utter.onend = () => {
